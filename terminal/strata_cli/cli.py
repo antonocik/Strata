@@ -552,6 +552,8 @@ def parser() -> argparse.ArgumentParser:
     code_sessions = code_sp.add_parser("sessions", help="shared harness sessions")
     code_sessions.add_argument("action", choices=("list",))
     code_sessions.add_argument("--output", choices=("human", "json"), default="human")
+    from strata_cli.agent import cmd as agent_cmd
+    agent_cmd.add_parser(sp)
     complete = sp.add_parser("complete", help="print a bash, zsh or fish tab-completion script for the strata command")
     complete.add_argument("--shell", choices=("bash", "zsh", "fish"), default="bash",
                           help="which shell to print the script for (default bash)")
@@ -2357,8 +2359,12 @@ def _run(a: argparse.Namespace) -> int:
         if a.command == "ops":
             return _ops(a)
         if a.command == "code":
-            return _error("the shared Desktop harness component is not installed; coding sessions are unavailable", 5,
+            return _error("the shared Desktop harness component is not installed; coding sessions are unavailable. "
+                          "To give the served model a task instead, run: strata agent \"...\"", 5,
                           getattr(a, "output", None) in ("json", "jsonl"))
+        if a.command == "agent":
+            from strata_cli.agent import cmd as agent_cmd
+            return agent_cmd.run(a)
         return monitor_commands.run(a)
     except ValueError as e:
         retried = _access_retry(a, e)

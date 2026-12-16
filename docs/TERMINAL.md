@@ -24,6 +24,18 @@ strata monitor --url http://127.0.0.1:8095 --once
 strata serve --profile path/to/strata-model.json --port 8095
 ```
 
+Give the served model a task, with tools that touch one folder:
+
+```sh
+strata agent --plan "fix the failing test"           # the server, workspace, tools and rules; nothing is sent
+strata agent "fix the failing test"                  # asks before each write and command
+strata agent --approval read-only "explain src/"     # reading, listing and searching only
+strata agent --resume                                # continue the newest session
+```
+
+The tools are limited to `--workspace` (default: the current folder). `--yes` allows every change without asking; `--output json` is for a
+script. The steps go to standard error and the answer to standard output. See [AGENT.md](AGENT.md).
+
 Discover setup-written model run configs in an installation without loading the engine:
 
 ```sh

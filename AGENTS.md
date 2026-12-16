@@ -17,7 +17,9 @@ Strata has three parts:
   The Windows and Linux installers carry no engine: the app downloads the engine for the graphics card on first
   start, or installs a file the user already has. The Mac dmg keeps its small Metal engine inside.
 - **The Terminal** (`strata.py`, `strata_cli/`, `strata_control/`): the `strata` command. It sets up a model, serves
-  it and watches it. Agents use this part.
+  it and watches it. Agents use this part. It also runs a task itself: `strata agent` gives the served model six tools
+  (list, read, search, write, edit, run a command) limited to one folder, asks before a change unless told otherwise,
+  and keeps a resumable transcript ([docs/AGENT.md](docs/AGENT.md)).
 - **The engine and the server** (`src/`, `include/`, `metal/`, `sycl/` for the C++/CUDA/HIP/SYCL/Metal engine;
   `serve/` for the Python server with an OpenAI- and Anthropic-compatible API and a web page). `setup.py`, started by
   `START-HERE.bat` or `setup.sh`, is setup from a source checkout, for developers. The release paths are the

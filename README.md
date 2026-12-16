@@ -152,6 +152,8 @@ strata launch
 
 Follow the prompts to download and start a model. [Terminal guide](docs/TERMINAL_LAUNCH.md).
 
+Then give the model a task in your own folder: `strata agent "fix the failing test"`. [Agent guide](docs/AGENT.md).
+
 </details>
 
 <p align="center">
